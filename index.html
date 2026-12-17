@@ -29,6 +29,70 @@
 .object{width:58%;--pose:rotateX(-12deg) rotateY(-23deg) rotateZ(-11deg);--hover:rotateY(19deg) rotateZ(5deg)}
 .object i:nth-child(-n+2),.object b{background:radial-gradient(ellipse at 29% 20%,#fff 17%,#f5ffff 42%,#91d8ce 84%);box-shadow:inset -8px -6px 14px #17887838}.object i:nth-child(1){inset:43% 48% 5% 25%;border-radius:15% 15% 60% 70%;transform:rotateZ(-8deg) translateZ(6px)}.object i:nth-child(2){inset:42% 26% 9% 51%;border-radius:15% 15% 68% 58%;transform:rotateZ(8deg) translateZ(9px)}.object b{inset:6% 19% 37%;border-radius:44% 40% 47% 45% / 26% 34% 68% 70%;transform:translateZ(13px)}.object i:nth-child(4){inset:8% 61% 74% 28%;background:#fff;border-radius:50%;transform:translateZ(27px)}.object i:last-child{inset:24% 2% 57% 83%;color:var(--accent);background:currentColor;clip-path:polygon(40% 0,60% 0,60% 40%,100% 40%,100% 60%,60% 60%,60% 100%,40% 100%,40% 60%,0 60%,0 40%,40% 40%);transform:translateZ(42px)}
 
+  /* Fondo editorial de la portada */
+.cover {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #fff;
+  background: #111a25;
+}
+.cover-image,
+.cover::before {
+  position: absolute;
+  inset: 0;
+}
+.cover-image {
+  z-index: -2;
+}
+.cover-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center var(--cover-focus, 52%);
+}
+.cover::before {
+  z-index: -1;
+  content: "";
+  background: linear-gradient(90deg, rgba(6, 12, 22, .94) 0%, rgba(6, 12, 22, .83) 31%, rgba(6, 12, 22, .40) 60%, rgba(6, 12, 22, .12) 100%);
+}
+.cover .hero {
+  padding-block: clamp(44px, 6vw, 85px);
+}
+.cover .topic,
+.cover .hero p {
+  color: #f0f5fb;
+}
+.cover .cta {
+  color: #101928;
+  background: #fff;
+  border-color: #fff;
+}
+.cover .cta:focus-visible {
+  outline-color: #fff;
+}
+.cover .stage {
+  border-color: rgba(255, 255, 255, .58);
+  background: radial-gradient(ellipse at 48% 45%, color-mix(in srgb, var(--glow) 30%, transparent), transparent 70%), rgba(11, 20, 33, .25);
+  box-shadow: 0 16px 44px rgba(0, 0, 0, .22);
+}
+.cover + .read {
+  margin-top: 16px;
+  border-top: 0;
+}
+@media (max-width: 720px) {
+  .cover-image img {
+    object-position: var(--cover-mobile-focus, 58%) center;
+  }
+  .cover::before {
+    background: linear-gradient(180deg, rgba(6, 12, 22, .94) 0%, rgba(6, 12, 22, .85) 36%, rgba(6, 12, 22, .24) 74%, rgba(6, 12, 22, .42) 100%);
+  }
+  .cover .stage {
+    max-height: 290px;
+  }
+}
+
   </style>
 </head>
 <body>
@@ -39,8 +103,13 @@
       <nav aria-label="Principal"><a href="#lecturas">Lecturas</a><a href="https://dentalplusp.blogspot.com/">Blog original ↗</a></nav>
     </div>
   </header>
-  <main id="contenido" class="shell">
-    <section class="hero" aria-labelledby="portada">
+  <main id="contenido">
+    <div class="cover" style="--cover-focus:58%;--cover-mobile-focus:64%">
+      <picture class="cover-image" aria-hidden="true">
+        <source media="(max-width: 720px)" srcset="./fondo-movil.webp">
+        <img src="./fondo-escritorio.webp" alt="" width="1440" height="960" fetchpriority="high">
+      </picture>
+    <section class="hero shell" aria-labelledby="portada">
       <div>
         <div class="topic">Salud bucal</div>
         <h1 id="portada">Preguntas para llevar a consulta</h1>
@@ -51,7 +120,8 @@
         <div class="floor"></div><div class="object"><i></i><i></i><b></b><i></i><i></i></div>
       </div>
     </section>
-    <section id="lecturas" class="read" aria-labelledby="titulo-lecturas">
+    </div>
+    <section id="lecturas" class="read shell" aria-labelledby="titulo-lecturas">
       <h2 id="titulo-lecturas">Lecturas del blog</h2>
       <div class="cards">
         <article class="card">
@@ -71,7 +141,7 @@
         </article>
       </div>
     </section>
-    <section class="guide" aria-labelledby="titulo-guia">
+    <section class="guide shell" aria-labelledby="titulo-guia">
       <h2 id="titulo-guia">Prepara tu próxima conversación</h2>
       <p>Lleva anotado qué quieres entender del procedimiento, qué alternativas te mencionaron y qué dudas tienes sobre el seguimiento. Una consulta puede aclarar cuáles de esas preguntas se aplican a tu situación.</p>
     </section>
